@@ -4,7 +4,7 @@ import { API_BASE_URL } from "../config/config.js";
 const ADMIN_API = `${API_BASE_URL}/admin/login`;
 const DOCTOR_API = `${API_BASE_URL}/doctor/login`;
 
-window.onload = function () {
+function setupRoleButtons() {
   const adminLogin = document.getElementById("adminLogin");
   const doctorLogin = document.getElementById("doctorLogin");
 
@@ -15,7 +15,23 @@ window.onload = function () {
   if (doctorLogin) {
     doctorLogin.addEventListener("click", () => openModal("doctorLogin"));
   }
-};
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", setupRoleButtons);
+} else {
+  setupRoleButtons();
+}
+
+async function errorMessage(response) {
+  try {
+    const data = await response.json();
+    if (data && data.message) return data.message;
+  } catch (e) {
+    // body was not JSON
+  }
+  return "Invalid credentials. Please try again.";
+}
 
 window.adminLoginHandler = async function () {
   // Step 1: Get the entered username and password from the input fields
@@ -42,7 +58,7 @@ window.adminLoginHandler = async function () {
       selectRole("admin");
     } else {
       // Step 5: Show an alert with an error message
-      alert("Invalid credentials. Please try again.");
+      alert(await errorMessage(response));
     }
   } catch (error) {
     // Step 6: Handle network or server errors
@@ -76,7 +92,7 @@ window.doctorLoginHandler = async function () {
       selectRole("doctor");
     } else {
       // Step 5: Show an alert for invalid credentials
-      alert("Invalid credentials. Please try again.");
+      alert(await errorMessage(response));
     }
   } catch (error) {
     // Step 6: Handle errors gracefully
