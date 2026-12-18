@@ -13,6 +13,12 @@ function loadDoctorCards() {
   getDoctors()
     .then(doctors => {
       const contentDiv = document.getElementById("content");
+
+      if (!contentDiv) {
+        console.warn("loggedPatient: Content div not found");
+        return;
+      }
+
       contentDiv.innerHTML = "";
 
       doctors.forEach(doctor => {
@@ -87,9 +93,9 @@ export function showBookingOverlay(e, doctor, patient) {
 
 
 // Filter Input
-document.getElementById("searchBar").addEventListener("input", filterDoctorsOnChange);
-document.getElementById("filterTime").addEventListener("change", filterDoctorsOnChange);
-document.getElementById("filterSpecialty").addEventListener("change", filterDoctorsOnChange);
+document.querySelector("#searchBar")?.addEventListener("input", filterDoctorsOnChange);
+document.querySelector("#filterTime")?.addEventListener("change", filterDoctorsOnChange);
+document.querySelector("#filterSpecialty")?.addEventListener("change", filterDoctorsOnChange);
 
 
 

@@ -16,7 +16,7 @@
   <script th:src="@{/js/util.js}" defer></script>
   <script th:src="@{/js/components/header.js}" defer></script>
   <script th:src="@{/js/components/footer.js}" defer></script>
-  <script type="module" th:src="@{/js/doctorDashboard.js}" defer></script>
+  <script th:src="@{/js/components/patientRows.js}" defer></script>
 </head>
 
 <body onload="renderContent()">
@@ -37,7 +37,7 @@
 
         <!-- Patient table -->
         <h2 class="table-header">Patient Appointments</h2>
-        <table>
+        <table id="patientTable">
           <thead>
             <tr>
               <th>Patient ID</th>
@@ -57,6 +57,9 @@
       <div id="footer"></div>
     </div>
   </div>
+
+  <script type="module" th:src="@{/js/adminDashboard.js}" defer></script>
+  <script type="module" th:src="@{/js/services/patientServices.js}" defer></script>
 </body>
 
 </html>

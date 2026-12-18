@@ -70,6 +70,12 @@ function filterDoctorsOnChange() {
 // Helper to render a list of doctors into the content area
 function renderDoctorCards(doctors) {
   const contentDiv = document.getElementById("content");
+
+  if (!contentDiv) {
+    console.warn("adminDashboard: Content div not found");
+    return;
+  }
+
   contentDiv.innerHTML = "";
 
   doctors.forEach((doctor) => {

@@ -11,6 +11,12 @@
     border-bottom: 2px solid #ccc;
     flex-wrap: wrap;
     min-height: 60px;
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
   }
   
   /* Logo section with image + title */

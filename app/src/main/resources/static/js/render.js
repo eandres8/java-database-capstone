@@ -3,6 +3,7 @@
 function selectRole(role) {
   setRole(role);
   const token = localStorage.getItem('token');
+  console.log({ token, role });
   if (role === "admin") {
     if (token) {
       window.location.href = `/adminDashboard/${token}`;
